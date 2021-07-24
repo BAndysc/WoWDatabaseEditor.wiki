@@ -19,7 +19,7 @@ WoW Database Editor has support for very advanced packets filtering. The syntax 
 
     (1 + 2) * 3 > 10 || 2 != 3
 
-Of course such filter is pointless, because it is const expression, always evaluate to `true`. However please note, any arithmetics is allowed in filters. Allowed operators:
+Of course such filter is pointless, because it is a const expression, always evaluate to `true`. However please note, any arithmetics is allowed in filters. Allowed operators:
 
     (int) < (int)
     (int) > (int)
