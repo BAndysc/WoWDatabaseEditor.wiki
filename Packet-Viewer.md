@@ -15,7 +15,7 @@ WoW Database Editor has built-in support for viewing and analyzing sniffs parsed
 
 # Filtering
 
-WoW Database Editor has support for very advanced packets filtering. The syntax is more or less typical for any programming language. Filter should return `boolean` type. Therefore, this is a valid `filter`:
+WoW Database Editor has support for very advanced packets filtering. The syntax is more or less typical of any programming language. Filter should return `boolean` type. Therefore, this is a valid `filter`:
 
     (1 + 2) * 3 > 10 || 2 != 3
 
