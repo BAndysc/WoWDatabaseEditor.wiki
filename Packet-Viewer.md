@@ -93,3 +93,31 @@ Removes all packets that come from other players, but doesn't remove the packet 
 Because packet SMSG_UPDATE_OBJECT contains information about various objects in a single packet, and filtering in the editor happens "per packet", it is not possible to filter only few updates. For this purpose, you can `split` UPDATE_OBJECT into multiple "fake" packets, which can be filtered separately.
 
 # Dumpers/processors
+
+Apart from filtering, WoW Database Editor offers also extensive method of processing packets. You can access "dumpers" aka "processors" from the toolbar "Dump" button.
+
+![](https://i.imgur.com/A6ddOsa.png)
+
+Dumpers process **filtered** packets one by one and open their output next. The list of dumpers is not long yet, however more processors are to come next! Currently available processors are:
+
+* **Creature/gameobject name dump**
+
+    If you start working with a quest, it is probably a good idea to check what npcs/gameobjects are used in the sniff. This dumper print npc/object names/ids. 
+    
+    **NOTE:** names are detected via `SMSG_QUERY_GAME_OBJECT_RESPONSE` and `SMSG_QUERY_CREATURE_RESPONSE` opcodes, so if you didn't clear the cache, during sniffing, then there won't be any npc/object names! ALWAYS CLEAR CACHE BEFORE SNIFFING.
+
+* **Spell name dump**
+
+    Analogically to the previous, it is good to check what spells are used in the sniff. This dumper checks for all SPELL_START, SPELL_GO and AURA_UPDATE packets and print used spell names.
+
+* **Story teller**
+
+    Story teller outputs sniff as a human readable "story". It is a nice start when scripting something, obviously it prints only few chosen packets, so it is not a complete replacement of reading packets, but it can give you a brief look what is going on.
+
+# Settings
+
+You can open Packet Viewer settings via File -> Settings menu.
+
+![](https://i.imgur.com/S3Z3BF5.png)
+
+Settings are divided into two groups: viewer default settings and parser settings. WoW Packet Parser settings are redirected to the WPP, you can read more about them in the [WPP Readme](https://github.com/TrinityCore/WowPacketParser/blob/master/README.md). 
