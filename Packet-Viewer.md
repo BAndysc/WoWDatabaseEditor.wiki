@@ -121,3 +121,7 @@ You can open Packet Viewer settings via File -> Settings menu.
 ![](https://i.imgur.com/h3y5yv6.png)
 
 Settings are divided into two groups: viewer default settings and parser settings. WoW Packet Parser settings are redirected to the WPP, you can read more about them in the [WPP Readme](https://github.com/TrinityCore/WowPacketParser/blob/master/README.md). 
+
+
+### WIP
+![](https://i.imgur.com/EhQEN1Q.png)
