@@ -90,3 +90,11 @@ Once the `SmartScriptSolutionItem` is created, in order to display an editor for
  the editor will look up for a class that implements `ISolutionItemEditorProvider<SmartScriptSolutionItem>` and it will invoke `GetEditor()` method, in case of SAI, check the `WDE.TrinitySmartScriptEditor.Providers.SmartScriptEditorProvider` class.  
 
 # Generic table editors
+
+<img width="1048" alt="image" src="https://user-images.githubusercontent.com/5689666/176902027-9cb857b0-9850-49e3-93a2-d52e93715c73.png">
+
+In some cases it makes sense to create a specialized editor, e.g. `smart_scripts` internal structure (in the database) is a little bit compound (e.g. a way to link multiple actions), therefor `SmartScripts` has a special editor displaying events and actions.
+
+However, in some cases there is no way to create anything but a generic view for table, columns and row. In this case `WDE.DatabaseEditors` project is used. Both the tables view on the left and the `game_event` editor is provided by this project. 
+
+It is fully generic, i.e. it loads the tables definition from `json` files. The `json` files are stored in `WDE.DatabaseEditors/DbDefinitions` folder.
