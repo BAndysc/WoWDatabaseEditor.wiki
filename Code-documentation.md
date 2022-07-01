@@ -6,20 +6,20 @@ This page contains various basic information about the code structure and how th
 
 ## MVVM and ViewModel first approach
 
-The editor uses MVVM (Model-view-view model) pattern, in particular it uses `View Model first` instead of `View first` approach. Explaining MVVM is out of this wiki scope, if you want to read more about it, just google for MVVM, e.g. https://docs.avaloniaui.net/guides/basics/mvvm
+The editor uses MVVM (Model-view-view model) pattern, in particular it uses `View Model first` (instead of `View first`) approach. Explaining MVVM is out of this wiki scope, if you want to read more about it, just google for `MVVM`, e.g. https://docs.avaloniaui.net/guides/basics/mvvm .
 
-Regarding 'View Model first' approach - it means everywhere in the code we are referring to the view model. And the `view` is created automatically underneath. E.g. if you want to display a window, you should create a View Model for the window and the view will be created automatically. In the other approach (View first) you would create a view instance first and the view model would be created automatically. This however couples your UI framework, meanwhile, view models in WoW Database Editor are view agnostic. In the past there were two versions - one using WPF, the other one using Avalonia, both reusing the same Models and View Models, while only views were different.
+Regarding the 'View Model first' approach - it means everywhere in the code we are referring to the view model. And the `view` is created automatically underneath. E.g. if you want to display a new dialog window, you should create a View Model for the window and the view will be created automatically. In the other approach (View first) you would create a view instance first and the view model would be created automatically. This however couples your UI framework, meanwhile, view models in WoW Database Editor are view agnostic. In the past there were two versions - one using WPF, the other one using Avalonia, both reusing the same Models and View Models, while only views were different.
 
 ## Modules
 
-Wow Database Editor is built in a _modular_ way, that means projects are de-coupled and don't know about other projects whenever possible. It is even possible to load an external .dll as a plugin. Things are resolved dynamically, usually using shared interfaces, defined in the project `WDE.Common`.
+Wow Database Editor is built in a _modular_ way, that means projects are de-coupled from each other and they don't know about other projects whenever possible. It is even possible to load an external .dll as a plugin (even though it is not used now). Things are resolved dynamically, usually using shared interfaces, defined in the project `WDE.Common`.
 
 The core project (sometimes referred as a "shell") doesn't even know what particular things can be edited, all the editors like 'Creature script', 'WoW Sniff', 'Creature texts' are resolved dynamically, all the tool windows like 'Tables', 'Sessions', 'History' are resolved dynamically.
 <img width="1294" alt="image" src="https://user-images.githubusercontent.com/5689666/176889082-55efda6c-4abf-40af-98ab-8e306400d911.png">
 
 ## Registering Views by convention
 
-By default, when you are about to display some View Model, View is resolved automatically by name convention, i.e. `ViewModel` in class full name is replaced with `View`. E.g. if you have class `WDE.SmartScriptEditor.ViewModels.EditorViewModel`, the editor will try to instantiate class `WDE.SmartScriptEditor.Views.EditorView` as a view.
+By default, when you are about to display some View Model, View is resolved automatically by name convention - `ViewModel` in class full name is replaced with `View`. E.g. if you have class `WDE.SmartScriptEditor.ViewModels.EditorViewModel`, the editor will try to instantiate class `WDE.SmartScriptEditor.Views.EditorView` as a view.
 
 Alternatively, you can manually assign a view to your viewmodel, in the method `public override void RegisterViews(IViewLocator viewLocator)` in your module class (class that extends `ModuleBase`)
 
@@ -37,7 +37,9 @@ Note: please don't confuse the interface with `Dock.Model.Controls.ITool` which 
 
 ### WDE.Common.Managers.IDocument
 
-The most important and basic interface representing a basic _document_ that can be opened in the editor. It contains basic data like _Title_, _Icon_ of the document, _Cut_, _Paste_, _Copy_ commands implementation for this document.
+The most important and basic interface representing a basic _document_ that can be opened in the editor. It contains basic data like _Title_, _Icon_ of the document, _Cut_, _Paste_, _Copy_ commands implementation for this document. It doesn't have to be wow-related, it doesn't have to be save-able. I.e. "Quick start" is a document, "Settings" is a document. But also each editor (smart script editor, table editor) is a document.
+
+Note: please don't confuse the interface with `Dock.Model.Controls.IDocument` which is also defined in the solution.
 
 ### WDE.Common.ISolutionItem
 
@@ -70,7 +72,7 @@ _note: T there will be your particular ISolutionItem implementation_
 
 Implement this interface, to provide a "factory" class for your `T : ISolutionItem`. It contains a "name", "description" and "icon" of the thing that can be created using this interface. It has a method `Task<ISolutionItem?> CreateSolutionItem()` used to create a new solution item. This method returns a `Task`, which means you can open additional async windows, e.g. open a window to pick a creature entry, which later will be used to construct your `ISolutionItem` instance.
 
-In this interface you can also decide whether your particular `ISolutionItem` makes sense with currently selected `ICoreVersion` (= emulator version/type). E.g. Smart Scripts are not supported by (c)mangos, they are supported by Trinity based emulators tho. So Provider for ISolutionItem can decide whether it is Trinity or Mangos and allow creating this type of solution item or not.
+In this interface you can also decide whether your particular `ISolutionItem` makes sense with currently selected `ICoreVersion` (= emulator version/type). E.g. Smart Scripts are not supported by (c)mangos, they are supported by Trinity based emulators tho. Therefore a provider for `SmartScriptSolutionItem` can decide whether the current core version is Trinity or Mangos and allow creating this type of solution item or not.
 
 <img width="1160" alt="image" src="https://user-images.githubusercontent.com/5689666/176899281-acea7f20-f265-48d0-b166-d60fc1fd27c1.png">
 
