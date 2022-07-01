@@ -88,3 +88,5 @@ When I click on the `creature script` button, it will execute `ISolutionItemProv
 
 Once the `SmartScriptSolutionItem` is created, in order to display an editor for this item, a document-editor needs to be created. This means 
  the editor will look up for a class that implements `ISolutionItemEditorProvider<SmartScriptSolutionItem>` and it will invoke `GetEditor()` method, in case of SAI, check the `WDE.TrinitySmartScriptEditor.Providers.SmartScriptEditorProvider` class.  
+
+# Generic table editors
