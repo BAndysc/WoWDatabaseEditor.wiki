@@ -1,4 +1,4 @@
-# Generic table editors
+# Generic table editors (for developers)
 
 <img width="1048" alt="image" src="https://user-images.githubusercontent.com/5689666/176902027-9cb857b0-9850-49e3-93a2-d52e93715c73.png">
 
@@ -50,3 +50,9 @@ In this mode, the user has to select the key one wants to edit. And despite the 
 In the view there is no pagination, there is no filtering, because by design we already see the rows which matches our selected key.
 
 Also, when it comes to the query generation, it **never** generates UPDATE query, it always generates DELETE + INSERT query by the selected key.
+
+# Generating definitions
+
+As I've mentioned before, the table json definitions need to be provided, because without one the editor doesn't know how to display the data, however, it is possible to generate the definitions automatically and then modify it according to our needs.
+
+To access this feature, open the settings and select 'Database table editor' tab:
